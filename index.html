@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>To Do List</title>
+  <style>
+    body {
+      font-family: Arial;
+      width: 350px;
+      margin: 30px auto;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px;
+      background: #a5d6e7;
+    }
+
+    li:nth-child(even) {
+      background: #c2e5f0;
+    }
+
+    li.done {
+      background: #d3d3d3;
+      text-decoration: line-through;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      height: auto;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    span {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h3>My To Do List</h3>
+  <ul id="list">
+    <li><input type="checkbox"> Сделать домашние задания <span>&#10005;</span></li>
+    <li><input type="checkbox"> Поблагодарить учителя за помощь даже ночью <span>&#10005;</span></li>
+    <li class="done"><input type="checkbox" checked> Залить код на GitHub <span>&#10005;</span></li>
+    <li class="done"><input type="checkbox" checked> Проверить верстку в браузере <span>&#10005;</span></li>
+    <li><input type="checkbox"> сказать учителю спасибо за его интересные уроки <span>&#10005;</span></li>
+    <li><input type="checkbox"> Попить чай / кофе <span>&#10005;</span></li>
+    <li><input type="checkbox"> Повторить теги HTML и CSS <span>&#10005;</span></li>
+  </ul>
+
+  <script>
+    var boxes = document.querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].onchange = function () {
+        var li = this.parentElement;
+        if (this.checked) {
+          li.className = "done";
+        } else {
+          li.className = "";
+        }
+      };
+    }
+  </script>
+
+</body>
+</html>
